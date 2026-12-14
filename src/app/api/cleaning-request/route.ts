@@ -121,7 +121,7 @@ export async function POST(request: Request) {
 
   try {
     const { data, error } = await new Resend(apiKey).emails.send(
-      { from, to, subject, text, ...(email && { replyTo: email }) },
+      { from: from.includes("<") ? from : `Nita’s Cleaning Quote <${from}>`, to, subject, text, ...(email && { replyTo: email }) },
       { idempotencyKey: `cleaning-quote/${key}` },
     );
     if (error || !data?.id) {
